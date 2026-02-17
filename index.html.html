@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Lab 2 Tutorial</title>
+  <meta name="viewport" content="initial-scale=1,maximum-scale=1,user-scalable=no" />
+
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: whitesmoke;
+      font-family: Lato, sans-serif;
+      color: #0D0000;
+    }
+    header { padding: 6px 10%; }
+    h1 {
+      display: inline-block;
+      margin-right: 20px;
+      color: #001323;
+    }
+    h2 {
+      display: inline-block;
+      color: #001323;
+    }
+    #map {
+      width: 80%;
+      height: 540px;
+      margin: 10px auto;
+      border: 1px solid #ccc;
+    }
+    footer {
+      padding: 6px 10%;
+      width: 80%;
+    }
+    p {
+      font-size: 1em;
+      color: #001323;
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>Default</h1>
+    <h2>Default</h2>
+  </header>
+
+  <div id="map"></div>
+
+  <footer>
+    <p>Default</p>
+    <p>Default</p>
+  </footer>
+
+  <script>
+    // =========================
+    // MAP SETUP
+    // =========================
+    var mymap = L.map('map', {
+      center: [39.5, -75.5],
+      zoom: 8
+    });
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+      attribution: '&copy; OpenStreetMap contributors'
+    }).addTo(mymap);
+
+    // =========================
+    // PART 1: WAFFLE HOUSE DATA
+    // =========================
+    var wflatlon = {
+      Elkton: [39.6728, -75.8695],
+      Lancaster: [40.0381, -76.2932],
+      Dover: [39.1582, -75.5244]
+    };
+
+    var wfpop = {
+      Elkton: 15652,
+      Lancaster: 59708,
+      Dover: 37538
+    };
+
+    function popRadius(pop) {
+      return Math.sqrt(pop) / 10; // tweak if needed
+    }
+
+    // "Caller variables" (what your prompt asked for)
+    var lancasterRadius = popRadius(wfpop.Lancaster);
+    var elktonRadius = popRadius(wfpop.Elkton);
+    var doverRadius = popRadius(wfpop.Dover);
+
+    // Circle markers using the returned radius
+    L.circleMarker(wflatlon.Lancaster, {
+      color: 'red',
+      fillColor: '#f03',
+      fillOpacity: 0.5,
+      radius: lancasterRadius
+    }).addTo(mymap).bindPopup("Waffle House - Lancaster");
+
+    L.circleMarker(wflatlon.Elkton, {
+      color: 'red',
+      fillColor: '#f03',
+      fillOpacity: 0.5,
+      radius: elktonRadius
+    }).addTo(mymap).bindPopup("Waffle House - Elkton");
+
+    L.circleMarker(wflatlon.Dover, {
+      color: 'red',
+      fillColor: '#f03',
+      fillOpacity: 0.5,
+      radius: doverRadius
+    }).addTo(mymap).bindPopup("Waffle House - Dover");
+
+    // =========================
+    // PART 2: 3 FAVORITE CHAINS (ARRAY + FOR LOOP)
+    // =========================
+    var favChains = [
+      { name: "Chipotle", coords: [39.9526, -75.1652] },
+      { name: "Chick-fil-A", coords: [40.0583, -74.4057] },
+      { name: "Five Guys", coords: [40.7357, -74.1724] }
+    ];
+
+    for (var i = 0; i < favChains.length; i++) {
+      L.marker(favChains[i].coords)
+        .addTo(mymap)
+        .bindPopup(favChains[i].name);
+    }
+  </script>
+</body>
+</html>
+
+
